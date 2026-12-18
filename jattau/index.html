@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ҒЗЖ тест: жаттау құралы</title>
+<meta name="claude:search" content="A phone-friendly study tool for a 299-question Kazakh-language university test bank on scientific research work (ҒЗЖ). Questions are grouped into 20 topics with short memory keys, 64 trap questions are flagged in red, and a shuffled multiple-choice practice test repeats missed questions. Crisp black-and-white layout with red marks, like flashcards or a Quizizz-style trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mut:#666;--line:#e3e3e3;--fld:#f3f3f3;--red:#e4002b;--redbg:#fdecef;--grn:#0a7a3a;--grnbg:#e8f5ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0e;--ink:#f1f1f1;--mut:#9b9b9b;--line:#2a2a2a;--fld:#1a1a1a;--red:#ff4d67;--redbg:#2c1016;--grn:#45d282;--grnbg:#0f281a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0e;--ink:#f1f1f1;--mut:#9b9b9b;--line:#2a2a2a;--fld:#1a1a1a;--red:#ff4d67;--redbg:#2c1016;--grn:#45d282;--grnbg:#0f281a}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.red{color:var(--red)}.mut{color:var(--mut)}.ok{color:var(--grn)}[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;border-radius:0;text-decoration:none;white-space:nowrap}
+.btn.o{background:transparent;color:var(--ink)}.btn.r{background:#e4002b;border-color:#e4002b;color:#fff}.btn:disabled{opacity:.35;cursor:default}
+.btn.s{min-height:40px;padding:0 12px;font-size:14px;border-width:1px}.btn.s[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lnk{border:0;background:none;padding:0;color:var(--mut);text-decoration:underline;min-height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:12px}
+.bar h1{font-size:24px}
+.bar h1 small{display:block;margin-top:4px;color:var(--mut);font-size:13px;font-weight:400;letter-spacing:0}
+.stat{font-size:13px;color:var(--mut);text-align:right;line-height:1.35}
+.stat b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.meter{height:4px;background:var(--line);margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--grn);transition:width .3s}
+.tabs{display:flex}
+.tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;font-weight:600;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-3px}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <h1>ҒЗЖ тест<small>299 сұрақ · 20 тақырып · 64 тұзақ</small></h1>
+    <div class="stat"><b id="sM">0</b>/299 меңгерілді<br>қате: <span id="sW">0</span></div>
+  </div>
+  <div class="meter"><i id="sBar"></i></div>
+  <nav class="tabs"><a href="#" data-v="learn">Оқу</a><a href="#test" data-v="test">Тест</a><a href="#search" data-v="search">Іздеу</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+
+<section id="v-learn">
+<style>
+.plan{margin:22px 0 0}
+.plan h2,.big{font-size:30px}
+.steps{list-style:none;padding:0;margin:12px 0 0;border-top:3px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.num{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.steps p{margin:0;font-size:14px;color:var(--mut)}
+.steps p b{display:block;font-size:16px;color:var(--ink)}
+.sec{margin:34px 0 10px;font-size:20px}
+.topics{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.topics a{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.topics .num{text-align:right;font-size:26px}
+.topics b{display:block;font-size:16px;line-height:1.3}
+.topics small{color:var(--mut);font-size:13px}
+.pct{font-size:14px;font-weight:800;text-align:right}
+.mini{display:block;height:3px;background:var(--line);margin-top:7px}
+.mini i{display:block;height:100%;background:var(--grn)}
+.rules{list-style:none;padding:0;margin:0;border-top:3px solid var(--ink);counter-reset:r}
+.rules li{position:relative;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);font-size:15px}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:9px;width:30px;text-align:right;font-size:26px;font-weight:800;line-height:1}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid var(--ink)}
+.facts div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-size:42px;line-height:1;letter-spacing:-.04em;margin-bottom:6px}
+.facts span{font-size:14px;color:var(--mut)}
+@media(min-width:680px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.foot{margin:28px 0 48px;font-size:13px;color:var(--mut)}
+</style>
+<div class="plan">
+  <h2>Жаттау жоспары</h2>
+  <ol class="steps">
+    <li><span class="num red">1</span><p><b>Тұзақтарды оқы</b>Логика алдайтын 64 сұрақ — алдымен солар</p><a class="btn r" href="#traps">Оқу</a></li>
+    <li><span class="num">2</span><p><b>20 тақырып кезекпен</b>Кілтті оқы → сұрақтарды қара → тақырып тесті</p><a class="btn o" href="#topic-1">Бастау</a></li>
+    <li><span class="num">3</span><p><b>Барлық 299 — тест</b>Нұсқалар емтихандағыдай араласады</p><button class="btn o" data-start="all">Тест</button></li>
+    <li><span class="num">4</span><p><b>Қателерім</b>Емтихан алдында — 0 болғанша</p><button class="btn o" data-start="wrong" id="bWrong">Тест</button></li>
+  </ol>
+</div>
+
+<h2 class="sec">Тақырыптар</h2>
+<ul class="topics" id="topics"><li class="mut" id="loadMsg" style="padding:14px 0">Сұрақтар жүктелуде…</li></ul>
+
+<h2 class="sec">Білмейтін сұраққа — 6 ереже</h2>
+<ol class="rules">
+  <li><b>«Жатпайтын / болмайтын»</b> сұрақта басқа топтан келген бөтен сөзді таңда: эмпирикалыққа жатпайды → <b>формализация</b>; рационалдыққа жатпайды → <b>қабылдау</b>; жалпылогикалыққа жатпайды → <b>тәжірибе</b>.</li>
+  <li>Эмпирикалық → <b>бақылау, эксперимент, өлшеу</b>. Теориялық → <b>аксиоматикалық + гипотетико-дедуктивтік</b> қатар тұрған нұсқа.</li>
+  <li>Сөздің шығу тегі → әрқашан <b>латын тілі</b>: аннотация = ескертпе, цитата = келтіремін, refero = хабарлаймын.</li>
+  <li>Орысша сөздер (ранжирование, шкалирование, корреляция) → <b>математикалық</b> әдіс.</li>
+  <li>Дәйексөз (Абай, Назарбаев) → <b>қарама-қайшылық</b>. «Терісті терістеу» жалғыз тұрса — ешқашан дұрыс емес.</li>
+  <li>Сұрақтағы сөз жауапта қайталанады: формализация → формула, ұқсастыру → ұқсас, себеп-тергеулік → себеп-салдар, конвенционализм → келісім, интернализм → өзі. <span class="red">Ерекшелік: модельдеу (№109) және «өзімен-өзі болуы» (№125).</span></li>
+</ol>
+
+<h2 class="sec">Неге қиын</h2>
+<div class="facts">
+  <div><b>37%</b><span>сұрақтың дұрыс жауабы басқа сұрақта қате нұсқа болып тұр (112 сұрақ)</span></div>
+  <div><b class="red">64</b><span>сұрақта ойға келетін жауап қате деп белгіленген немесе ұқсас сұрақтың жауабы басқа</span></div>
+  <div><b>29%</b><span>ғана — «ең ұзын жауапты таңда» трюгі; қиын деңгейде 22%</span></div>
+  <div><b>4</b><span>сұрақ екі рет келеді: №18 = 285, 80 = 83, 159 = 160, 192 = 193</span></div>
+</div>
+<p class="foot">Дұрыс жауаптар — файлда белгіленгендері (кейбірі оқулықтағыдан өзгеше). Прогресс тек осы құрылғыда сақталады. <button class="lnk" id="reset">Прогресті тазарту</button></p>
+</section>
+
+<section id="v-topic" hidden>
+<style>
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--mut);text-decoration:none;font-weight:600}
+.th{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:end;padding:6px 0 14px;border-bottom:3px solid var(--ink)}
+.th .num{font-size:64px;line-height:.82}
+.th h2{font-size:26px}
+.th h2 small{display:block;margin-top:6px;color:var(--mut);font-size:14px;font-weight:400;letter-spacing:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.keys{background:var(--fld);padding:14px 16px 10px}
+.keys h3{font-size:17px;margin-bottom:4px}
+.keys ul{margin:0;padding-left:18px}
+.keys li{margin:8px 0;font-size:15px}
+.keys li.t::marker{color:var(--red)}
+.qc{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.qc .n{font-size:22px;font-weight:800;line-height:1.1;text-align:right;letter-spacing:-.03em}
+.qc .n.t{color:var(--red)}
+.lv{font-size:12px;color:var(--mut);margin-bottom:4px}
+.qc .q{margin:0 0 8px;font-weight:600}
+.qc .a{margin:0;padding:7px 10px;border-left:4px solid var(--grn);background:var(--grnbg)}
+.qc .a mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.qc .a.hid{color:transparent;background:var(--fld);border-left-color:var(--line);cursor:pointer;user-select:none;position:relative}
+.qc .a.hid mark{color:transparent;text-decoration:none}
+.qc .a.hid::after{content:"Жауапты көру";position:absolute;left:10px;top:7px;color:var(--mut);font-size:14px}
+.qc .w{list-style:none;margin:6px 0 0;padding:0;font-size:14px;color:var(--mut)}
+.qc .w li{padding:3px 10px;border-left:4px solid var(--line)}
+.x{margin:8px 0 0;padding-left:10px;border-left:4px solid var(--line);font-size:14px;color:var(--mut)}
+.x.t{border-left-color:var(--red);color:var(--red)}
+.ref{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%,40%{background:var(--redbg)}100%{background:transparent}}
+</style>
+<a class="back" href="#">← Тақырыптар</a>
+<div class="th"><span class="num" id="tNum"></span><h2 id="tTitle"></h2></div>
+<div class="tools">
+  <button class="btn" id="tTest">Тақырып тесті</button>
+  <button class="btn o s" id="tOpts" aria-pressed="false">✗ Қате нұсқалар</button>
+  <button class="btn o s" id="tHide" aria-pressed="false">Жауаптарды жасыру</button>
+</div>
+<div class="keys" id="tKeys"></div>
+<div id="tList"></div>
+<div class="tools" style="margin:18px 0 48px"><button class="btn" id="tTest2">Тақырып тесті</button><a class="btn o" id="tNext" href="#">Келесі тақырып →</a></div>
+</section>
+
+<section id="v-test" hidden>
+<style>
+.pick{margin:22px 0 48px}
+.pick p{margin:6px 0 14px;color:var(--mut);font-size:15px}
+.ch{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.ch li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ch b{display:block}
+.ch small{color:var(--mut);font-size:13px}
+.tsel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:16px}
+.tsel select{min-height:48px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);font-size:16px;border-radius:0}
+.run{margin:14px 0 48px}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-size:14px;color:var(--mut)}
+.rh b{color:var(--ink)}
+.tqn{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.tqn .num{font-size:40px}
+.tqq{font-size:19px;font-weight:600;line-height:1.4;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;width:100%;min-height:52px;padding:12px;border:2px solid var(--line);background:var(--bg);text-align:left;font-size:16px;line-height:1.4;border-radius:0}
+.opt .L{font-weight:800;color:var(--mut)}
+.opt:not([disabled]):hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--grn);background:var(--grnbg)}.opt.ok .L{color:var(--grn)}
+.opt.no{border-color:var(--red);background:var(--redbg)}.opt.no .L{color:var(--red)}
+.opt[disabled]{cursor:default}
+.fb{margin:14px 0 10px;font-size:15px}
+.fb .h{display:block;font-size:20px;font-weight:800}
+.nx{width:100%;min-height:52px;font-size:17px}
+.res{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:22px 0 4px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.res b{font-size:64px;line-height:.9;letter-spacing:-.04em}
+</style>
+<div id="tsPick" class="pick">
+  <h2 class="big">Тест</h2>
+  <p>Нұсқалар әр жолы араласады, емтихандағыдай. Қате кеткен сұрақ 5 сұрақтан кейін қайта шығады.</p>
+  <ul class="ch" id="tsChoices"></ul>
+  <div class="tsel"><select id="tsTopic" aria-label="Тақырып"></select><button class="btn" id="tsTopicGo">Бастау</button></div>
+</div>
+<div id="tsRun" class="run" hidden>
+  <div class="rh"><span><b id="tsName"></b> · <span id="tsProg"></span></span><span><span class="ok" id="tsOk"></span> · <span class="red" id="tsNo"></span> · <button class="lnk" id="tsStop">Тоқтату</button></span></div>
+  <div class="meter"><i id="tsBar"></i></div>
+  <div class="tqn"><span class="num" id="tqN"></span><span class="lv" id="tqL"></span></div>
+  <p class="tqq" id="tqQ"></p>
+  <div class="opts" id="tqOpts"></div>
+  <div class="fb" id="tqFb" aria-live="polite"></div>
+  <button class="btn nx" id="tqNext" hidden>Келесі →</button>
+</div>
+<div id="tsEnd" class="run" hidden>
+  <div class="res"><b id="reScore"></b><span class="mut" id="rePct"></span></div>
+  <div class="tools"><button class="btn r" id="reWrong">Қателерді қайталау</button><button class="btn o" id="reNew">Басқа тест</button></div>
+  <div id="reList"></div>
+</div>
+</section>
+
+<section id="v-search" hidden>
+<style>
+.srch{margin:22px 0 48px}
+.srch input{width:100%;min-height:50px;margin-top:12px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);font-size:16px;border-radius:0}
+.srch p{font-size:14px;color:var(--mut)}
+</style>
+<div class="srch">
+  <h2 class="big">Іздеу</h2>
+  <input id="sq" type="search" placeholder="Сөз немесе нөмір: Роршах, 287…" autocomplete="off" aria-label="Іздеу">
+  <p id="sCount">Сұрақтан, дұрыс жауаптан немесе қате нұсқалардан іздейді.</p>
+  <div id="sList"></div>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV = ['', 'Жеңіл', 'Орта', 'Қиын'];
+const WARN = '⚠\uFE0E';
+let Q = [], G = [], byN = {}, ready = false;
+let showOpts = false, hideAns = false, pendingN = 0, T = null, view = '';
+
+const SK = 'gzj-stats-v1', SS = 'gzj-session-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { S = {}; }
+const saveS = () => { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (e) {} };
+const saveT = () => { try { T ? localStorage.setItem(SS, JSON.stringify(T)) : localStorage.removeItem(SS); } catch (e) {} };
+const st = n => S[n] || [0, 0, 0];               // [дұрыс, қате, қатарынан дұрыс]
+const mastered = n => { const s = st(n); return s[2] >= (s[1] ? 2 : 1); };   // қате кеткен сұрақ — 2 рет қатарынан
+const isWrong = n => { const s = st(n); return s[1] > 0 && s[2] < 2; };
+function record(n, ok) {
+  const s = st(n).slice();
+  if (ok) { s[0]++; s[2]++; } else { s[1]++; s[2] = 0; }
+  S[n] = s; saveS(); updHead();
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const LAT = {a:'а',e:'е',o:'о',p:'р',c:'с',y:'у',x:'х',i:'і',k:'к',m:'м',t:'т',h:'н',b:'в'};
+const norm = s => String(s).toLowerCase().replace(/[aeopcyxikmthb]/g, c => LAT[c]).replace(/ё/g, 'е').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+function rich(t) {
+  return esc(t).replace(/\*([^*]+)\*/g, '<b>$1</b>')
+    .replace(/№(\d+)/g, '<a class="ref" href="#" data-n="$1">№$1</a>')
+    .replace(/⚠/g, '<span class="red">' + WARN + '</span>');
+}
+function ans(q) {
+  let h = '', p = 0;
+  for (const [s, e] of q.h) { h += esc(q.a.slice(p, s)) + '<mark>' + esc(q.a.slice(s, e)) + '</mark>'; p = e; }
+  return h + esc(q.a.slice(p));
+}
+function status(n) {
+  const s = st(n);
+  if (mastered(n)) return ' · <span class="ok">✓ меңгерілді</span>';
+  if (s[1] > 0) return ' · <span class="red">✗ қате ' + s[1] + '</span>';
+  return '';
+}
+function card(q, opts, hid) {
+  return '<article class="qc" id="q' + q.n + '"><div class="n' + (q.t ? ' t' : '') + '">' + q.n + '</div><div>' +
+    '<div class="lv">' + LV[q.l] + (q.t ? ' · <span class="red">' + WARN + ' тұзақ</span>' : '') + status(q.n) + '</div>' +
+    '<p class="q">' + esc(q.q) + '</p>' +
+    '<p class="a' + (hid ? ' hid' : '') + '">' + ans(q) + '</p>' +
+    (opts ? '<ul class="w">' + q.w.map(w => '<li>✗ ' + esc(w) + '</li>').join('') + '</ul>' : '') +
+    (q.x ? '<p class="x' + (q.t ? ' t' : '') + '">' + (q.t ? WARN + ' ' : '') + rich(q.x) + '</p>' : '') +
+    '</div></article>';
+}
+
+function updHead() {
+  const m = Q.filter(q => mastered(q.n)).length, w = Q.filter(q => isWrong(q.n)).length;
+  $('sM').textContent = m; $('sW').textContent = w;
+  $('sBar').style.width = (m / 299 * 100).toFixed(1) + '%';
+  $('bWrong').disabled = !w; $('bWrong').textContent = w ? 'Тест (' + w + ')' : 'Тест';
+}
+
+function renderTopics() {
+  const trapN = Q.filter(q => q.t).length;
+  const row = (href, num, title, sub, done, total, cls) => {
+    const p = total ? Math.round(done / total * 100) : 0;
+    return '<li><a href="' + href + '"><span class="num' + (cls || '') + '">' + num + '</span><span><b>' + esc(title) + '</b><small>' + sub +
+      '</small><span class="mini"><i style="width:' + p + '%"></i></span></span><span class="pct">' + p + '%</span></a></li>';
+  };
+  const trapDone = Q.filter(q => q.t && mastered(q.n)).length;
+  $('topics').innerHTML = row('#traps', WARN, 'Барлық тұзақтар', trapN + ' сұрақ · әр тақырыптан', trapDone, trapN, ' red') +
+    G.map(g => {
+      const tr = g.qs.filter(n => byN[n].t).length, d = g.qs.filter(mastered).length;
+      return row('#topic-' + g.id, g.id, g.title, g.qs.length + ' сұрақ' + (tr ? ' · ' + tr + ' тұзақ' : ''), d, g.qs.length);
+    }).join('');
+}
+
+let curTopic = 0;
+function renderTopic(id) {
+  curTopic = id;
+  let title, nums, keys;
+  if (id === 'traps') {
+    nums = G.flatMap(g => g.qs).filter(n => byN[n].t);
+    title = 'Барлық тұзақтар'; $('tNum').textContent = WARN; $('tNum').className = 'num red';
+    keys = ['Бұл сұрақтарда логика алдайды: ұқсас сұрақтың жауабы басқа, не «дұрыс сияқты» нұсқа тестте қате деп белгіленген.',
+            'Әр карточкадағы қызыл ескертуді оқы. *№* түймесін бассаң — салыстыратын сұраққа өтесің.',
+            'Тақырып ретімен берілген: ұқсас сұрақтар қатар тұр.'];
+    $('tNext').href = '#topic-1'; $('tNext').textContent = '1-тақырыпқа →';
+  } else {
+    const g = G[id - 1]; nums = g.qs; title = g.title; keys = g.k;
+    $('tNum').textContent = id; $('tNum').className = 'num';
+    $('tNext').href = id < G.length ? '#topic-' + (id + 1) : '#';
+    $('tNext').textContent = id < G.length ? 'Келесі тақырып →' : 'Тақырыптарға оралу';
+  }
+  const tr = nums.filter(n => byN[n].t).length, d = nums.filter(mastered).length;
+  $('tTitle').innerHTML = esc(title) + '<small>' + nums.length + ' сұрақ · ' + tr + ' тұзақ · ' + d + ' меңгерілді</small>';
+  $('tKeys').innerHTML = '<h3>Есте сақтау кілті</h3><ul>' + keys.map(k => '<li' + (k.includes('⚠') ? ' class="t"' : '') + '>' + rich(k) + '</li>').join('') + '</ul>';
+  $('tList').innerHTML = nums.map(n => card(byN[n], showOpts, hideAns)).join('');
+  $('tOpts').setAttribute('aria-pressed', showOpts);
+  $('tHide').setAttribute('aria-pressed', hideAns);
+}
+function topicNums() { return curTopic === 'traps' ? G.flatMap(g => g.qs).filter(n => byN[n].t) : G[curTopic - 1].qs; }
+
+/* ---------- тест ---------- */
+function scopes() {
+  const w = Q.filter(q => isWrong(q.n)).length, todo = Q.filter(q => !mastered(q.n)).length, tr = Q.filter(q => q.t).length;
+  return [
+    ['traps', WARN + ' Тұзақтар', tr + ' сұрақ', tr],
+    ['wrong', 'Қателерім', w + ' сұрақ', w],
+    ['todo', 'Меңгерілмегендер', todo + ' сұрақ', todo],
+    ['rand', 'Кездейсоқ 30', 'сынақ емтихан', 30],
+    ['all', 'Барлық 299', 'толық өту', 299],
+    ['l1', 'Жеңіл деңгей', '1–100', 99], ['l2', 'Орта деңгей', '101–200', 100], ['l3', 'Қиын деңгей', '201–299', 100]
+  ];
+}
+function renderPick() {
+  $('tsChoices').innerHTML = scopes().map(([k, t, s, c]) =>
+    '<li><span><b>' + t + '</b><small>' + s + '</small></span><button class="btn' + (k === 'traps' ? ' r' : ' o') + '" data-start="' + k + '"' + (c ? '' : ' disabled') + '>Бастау</button></li>').join('');
+  if (!$('tsTopic').options.length) $('tsTopic').innerHTML = G.map(g => '<option value="' + g.id + '">' + g.id + '. ' + esc(g.title) + '</option>').join('');
+}
+function start(kind, arg) {
+  let ns = [], name = '';
+  if (kind === 'all') { ns = Q.map(q => q.n); name = 'Барлық 299'; }
+  else if (kind === 'traps') { ns = Q.filter(q => q.t).map(q => q.n); name = 'Тұзақтар'; }
+  else if (kind === 'wrong') { ns = Q.filter(q => isWrong(q.n)).map(q => q.n); name = 'Қателерім'; }
+  else if (kind === 'todo') { ns = Q.filter(q => !mastered(q.n)).map(q => q.n); name = 'Меңгерілмегендер'; }
+  else if (kind === 'rand') { ns = shuffle(Q.map(q => q.n)).slice(0, 30); name = 'Кездейсоқ 30'; }
+  else if (/^l[123]$/.test(kind)) { const l = +kind[1]; ns = Q.filter(q => q.l === l).map(q => q.n); name = LV[l] + ' деңгей'; }
+  else if (kind === 'topic') { ns = arg === 'traps' ? Q.filter(q => q.t).map(q => q.n) : G[arg - 1].qs.slice(); name = arg === 'traps' ? 'Тұзақтар' : arg + '-тақырып'; }
+  else if (kind === 'list') { ns = arg.slice(); name = 'Қателерді қайталау'; }
+  if (!ns.length) return;
+  T = { name, queue: shuffle(ns), i: 0, first: {}, rt: {}, ok: 0, no: 0, cur: null, done: false };
+  nextQ(true);
+  if (location.hash !== '#test') location.hash = '#test'; else renderTest();
+}
+function nextQ(init) {
+  if (!init) T.i++;
+  if (T.i >= T.queue.length) { T.done = true; T.cur = null; saveT(); return; }
+  const q = byN[T.queue[T.i]];
+  T.cur = { n: q.n, opts: shuffle([{ t: q.a, ok: 1 }].concat(q.w.map(t => ({ t, ok: 0 })))), pick: -1 };
+  saveT();
+}
+function pick(i) {
+  const c = T && T.cur; if (!c || c.pick >= 0) return;
+  c.pick = i; const ok = !!c.opts[i].ok;
+  record(c.n, ok);
+  if (!(c.n in T.first)) T.first[c.n] = ok;
+  if (ok) T.ok++; else {
+    T.no++;
+    if ((T.rt[c.n] || 0) < 2) { T.rt[c.n] = (T.rt[c.n] || 0) + 1; T.queue.splice(Math.min(T.i + 6, T.queue.length), 0, c.n); }
+  }
+  saveT(); renderTest();
+  $('tqNext').focus({ preventScroll: true });
+}
+function renderTest() {
+  const has = T && !T.done, end = T && T.done;
+  $('tsPick').hidden = !!T; $('tsRun').hidden = !has; $('tsEnd').hidden = !end;
+  if (!T) { renderPick(); return; }
+  if (end) {
+    const ns = Object.keys(T.first), good = ns.filter(n => T.first[n]).length, bad = ns.filter(n => !T.first[n]).map(Number);
+    $('reScore').textContent = good + '/' + ns.length;
+    $('rePct').textContent = (ns.length ? Math.round(good / ns.length * 100) : 0) + '% бірінші реттен дұрыс · ' + T.name;
+    $('reWrong').hidden = !bad.length; $('reWrong').textContent = 'Қателерді қайталау (' + bad.length + ')';
+    $('reWrong').dataset.list = bad.join(',');
+    $('reList').innerHTML = bad.length ? '<h2 class="sec">Бірінші реттен қате кеткендер</h2>' + bad.map(n => card(byN[n], false, false)).join('') : '<p class="sec ok">Бәрі бірінші реттен дұрыс!</p>';
+    return;
+  }
+  const c = T.cur, q = byN[c.n], ans_ = c.pick >= 0;
+  $('tsName').textContent = T.name;
+  $('tsProg').textContent = (T.i + 1) + ' / ' + T.queue.length;
+  $('tsOk').textContent = '✓ ' + T.ok; $('tsNo').textContent = '✗ ' + T.no;
+  $('tsBar').style.width = (T.i / T.queue.length * 100).toFixed(1) + '%';
+  $('tqN').textContent = q.n; $('tqN').className = 'num' + (ans_ && q.t ? ' red' : '');
+  $('tqL').innerHTML = LV[q.l] + (ans_ && q.t ? ' · <span class="red">' + WARN + ' тұзақ</span>' : '');
+  $('tqQ').textContent = q.q;
+  $('tqOpts').innerHTML = c.opts.map((o, i) => {
+    let cls = '';
+    if (ans_) { if (o.ok) cls = ' ok'; else if (i === c.pick) cls = ' no'; }
+    return '<button class="opt' + cls + '" data-i="' + i + '"' + (ans_ ? ' disabled' : '') + '><span class="L">' + 'ABCDE'[i] + '</span><span>' + esc(o.t) + '</span></button>';
+  }).join('');
+  if (ans_) {
+    const ok = c.opts[c.pick].ok;
+    $('tqFb').innerHTML = (ok ? '<span class="h ok">Дұрыс!</span>' : '<span class="h red">Қате</span>Дұрыс жауап: <b>' + esc(q.a) + '</b>') +
+      (q.x ? '<p class="x' + (q.t ? ' t' : '') + '">' + (q.t ? WARN + ' ' : '') + rich(q.x) + '</p>' : '');
+  } else $('tqFb').innerHTML = '';
+  $('tqNext').hidden = !ans_;
+  $('tqNext').textContent = T.i + 1 >= T.queue.length ? 'Нәтижені көру' : 'Келесі →';
+}
+
+/* ---------- іздеу ---------- */
+let sT = 0;
+function renderSearch() {
+  const raw = $('sq').value.trim(), qn = norm(raw);
+  if (/^\d+$/.test(raw)) {
+    const q = byN[+raw];
+    $('sCount').textContent = q ? '№' + raw : 'Мұндай нөмір жоқ (1–299)';
+    $('sList').innerHTML = q ? card(q, true, false) : '';
+    return;
+  }
+  if (qn.length < 2) { $('sCount').textContent = 'Сұрақтан, дұрыс жауаптан немесе қате нұсқалардан іздейді.'; $('sList').innerHTML = ''; return; }
+  const hits = Q.filter(q => q._s.includes(qn));
+  $('sCount').textContent = hits.length + ' нәтиже' + (hits.length > 60 ? ' · алғашқы 60' : '');
+  $('sList').innerHTML = hits.slice(0, 60).map(q => card(q, !q._m.includes(qn), false)).join('');
+}
+
+/* ---------- маршрут ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  let v = 'learn', tid = 0;
+  const m = /^topic-(\d+)$/.exec(h);
+  if (m && +m[1] >= 1 && +m[1] <= 20) { v = 'topic'; tid = +m[1]; }
+  else if (h === 'traps') { v = 'topic'; tid = 'traps'; }
+  else if (h === 'test') v = 'test';
+  else if (h === 'search') v = 'search';
+  for (const s of ['learn', 'topic', 'test', 'search']) $('v-' + s).hidden = s !== v;
+  const tab = v === 'topic' ? 'learn' : v;
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.v === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const changed = view !== v + tid; view = v + tid;
+  if (!ready) return;
+  if (v === 'learn') renderTopics();
+  else if (v === 'topic') renderTopic(tid);
+  else if (v === 'test') renderTest();
+  else renderSearch();
+  if (pendingN) {
+    const el = $('q' + pendingN); pendingN = 0;
+    if (el) { el.scrollIntoView({ block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); return; }
+  }
+  if (changed) window.scrollTo(0, 0);
+}
+function jump(n) {
+  const q = byN[n]; if (!q) return;
+  pendingN = n;
+  const target = '#topic-' + q.g;
+  if (location.hash === target) route(); else location.hash = target;
+}
+
+/* ---------- оқиғалар ---------- */
+document.addEventListener('click', e => {
+  const r = e.target.closest('.ref'); if (r) { e.preventDefault(); jump(+r.dataset.n); return; }
+  const s = e.target.closest('[data-start]'); if (s && ready) { start(s.dataset.start); return; }
+  const o = e.target.closest('.opt'); if (o && !o.disabled) { pick(+o.dataset.i); return; }
+  const a = e.target.closest('.qc .a.hid'); if (a) { a.classList.remove('hid'); return; }
+});
+$('tqNext').addEventListener('click', () => { nextQ(false); renderTest(); window.scrollTo(0, 0); });
+$('tsStop').addEventListener('click', () => { T = null; saveT(); renderTest(); });
+$('reNew').addEventListener('click', () => { T = null; saveT(); renderTest(); });
+$('reWrong').addEventListener('click', e => { const l = (e.currentTarget.dataset.list || '').split(',').filter(Boolean).map(Number); if (l.length) start('list', l); });
+$('tsTopicGo').addEventListener('click', () => start('topic', +$('tsTopic').value));
+const topicTest = () => start('topic', curTopic);
+$('tTest').addEventListener('click', topicTest); $('tTest2').addEventListener('click', topicTest);
+$('tOpts').addEventListener('click', () => { showOpts = !showOpts; renderTopic(curTopic); });
+$('tHide').addEventListener('click', () => { hideAns = !hideAns; renderTopic(curTopic); });
+$('sq').addEventListener('input', () => { clearTimeout(sT); sT = setTimeout(renderSearch, 120); });
+let armed = 0;
+$('reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!armed) { armed = setTimeout(() => { armed = 0; b.textContent = 'Прогресті тазарту'; }, 4000); b.textContent = 'Растау: бәрін өшіру?'; return; }
+  clearTimeout(armed); armed = 0; S = {}; saveS(); T = null; saveT(); b.textContent = 'Тазартылды'; updHead(); renderTopics();
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'test0' || !T || T.done || e.target.matches('input,select,textarea')) return;
+  const k = e.key.toLowerCase(), i = '12345'.indexOf(k) >= 0 ? '12345'.indexOf(k) : 'abcde'.indexOf(k);
+  if (T.cur.pick < 0 && i >= 0 && i < T.cur.opts.length) { e.preventDefault(); pick(i); }
+  else if (T.cur.pick >= 0 && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); $('tqNext').click(); }
+});
+addEventListener('hashchange', route);
+addEventListener('claude:export', e => e.detail.setRows('#main', Q.map(q => ({ '№': q.n, 'Тақырып': (G[q.g - 1] || {}).title || '', 'Деңгей': LV[q.l], 'Сұрақ': q.q, 'Дұрыс жауап': q.a, 'Қате нұсқалар': q.w.join(' | '), 'Ескерту': q.x || '' }))));
+
+/* ---------- жүктеу ---------- */
+async function load(url, onp) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  if (!r.body || !r.body.getReader) return r.json();
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onp && onp(got); }
+  const b = new Uint8Array(got); let o = 0; for (const p of parts) { b.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(b));
+}
+function boot(d) {
+  d = d || {};
+  route();
+  Promise.all([
+    load('questions.json', got => { const m = $('loadMsg'); if (m) m.textContent = 'Сұрақтар жүктелуде… ' + Math.round(got / 1024) + ' КБ'; }),
+    load('groups.json')
+  ]).then(([q, g]) => {
+    Q = q; G = g;
+    for (const x of Q) { byN[x.n] = x; x._m = norm(x.q + ' ' + x.a); x._s = x._m + ' ' + norm(x.w.join(' ')); }
+    if (d.T) T = d.T; else { try { const s = JSON.parse(localStorage.getItem(SS) || 'null'); if (s && s.queue) T = s; } catch (e) {} }
+    if (T && !T.cur && !T.done) T = null;
+    showOpts = !!d.showOpts; hideAns = !!d.hideAns;
+    if (d.sq) $('sq').value = d.sq;
+    ready = true; updHead(); view = ''; route();
+  }).catch(() => { const m = $('loadMsg'); if (m) m.textContent = 'Сұрақтар жүктелмеді. Бетті жаңартыңыз.'; });
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ T, showOpts, hideAns, sq: $('sq').value }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+</body>
+</html>
